@@ -1,0 +1,27 @@
+
+{
+  "services": {
+    "frontend": {
+      "root": "Frontend"
+    },
+    "backend": {
+      "root": "Backend",
+      "framework": "express",
+      "entrypoint": "index.js"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
+  ]
+}
